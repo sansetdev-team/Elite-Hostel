@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Админка — Elite Hostel</title>
+  <link rel="stylesheet" href="/admin/admin.css">
+  <script src="/admin/admin.js" defer></script>
+</head>
+<body>
+  <!-- Login -->
+  <section id="loginView" class="page narrow" hidden>
+    <h1>Вход для персонала</h1>
+    <form id="loginForm" autocomplete="on">
+      <label><span>Логин</span><input name="login" autocomplete="username" required></label>
+      <label><span>Пароль</span><input name="password" type="password" autocomplete="current-password" required></label>
+      <label><span>Код из приложения (6 цифр)</span><input name="code" inputmode="numeric" pattern="\d{6}" maxlength="6" autocomplete="one-time-code"></label>
+      <p class="error" id="loginError" role="alert"></p>
+      <button class="btn" type="submit">Войти</button>
+    </form>
+  </section>
+
+  <!-- First run: create the owner -->
+  <section id="setupView" class="page narrow" hidden>
+    <h1>Первый запуск</h1>
+    <p class="muted">Создайте владельца админки. Код установки — это значение <b>SETUP_CODE</b> из настроек Netlify.</p>
+    <form id="setupForm" autocomplete="off">
+      <label><span>Код установки</span><input name="code" type="password" required></label>
+      <label><span>Ваше имя</span><input name="name" maxlength="60"></label>
+      <label><span>Логин (латиницей)</span><input name="login" autocomplete="username" required></label>
+      <label><span>Пароль (минимум 10 символов, буквы и цифры)</span><input name="password" type="password" autocomplete="new-password" required></label>
+      <p class="error" id="setupError" role="alert"></p>
+      <button class="btn" type="submit">Создать владельца</button>
+    </form>
+  </section>
+
+  <!-- 2FA secret shown once -->
+  <div class="modal" id="totpModal" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true">
+      <h2 id="totpTitle">Подключите двухфакторный вход</h2>
+      <ol class="totp-steps">
+        <li>Установите на телефон <b>Google Authenticator</b> (или Authy).</li>
+        <li>Нажмите кнопку ниже — код добавится сам. Или в приложении: «+» → «Ввести ключ настройки» и вставьте ключ.</li>
+        <li>Дальше при входе вводите 6-значный код из приложения.</li>
+      </ol>
+      <a class="btn" id="totpLink" href="#">Добавить в Authenticator</a>
+      <p class="muted" style="margin-top:12px">Ключ (показывается один раз):</p>
+      <div class="secret" id="totpSecret"></div>
+      <button type="button" class="nav-btn" id="totpCopy">Скопировать ключ</button>
+      <p class="muted">Передавайте ключ и пароль сотруднику лично, не в общих чатах.</p>
+      <button type="button" class="btn" id="totpDone" style="margin-top:8px">Готово</button>
+    </div>
+  </div>
+
+  <!-- App -->
+  <section id="appView" hidden>
+    <header class="top">
+      <span class="logo">Elite Hostel <span>админка</span></span>
+      <span><span id="who" class="muted"></span> <button type="button" id="logoutBtn" class="link">Выйти</button></span>
+    </header>
+    <nav class="tabs">
+      <button type="button" data-tab="today" class="active">Сегодня</button>
+      <button type="button" data-tab="list">Брони</button>
+      <button type="button" data-tab="grid">Шахматка</button>
+      <button type="button" data-tab="services">Услуги</button>
+      <button type="button" data-tab="new">+ Новая</button>
+      <button type="button" data-tab="reports" data-roles="owner">Отчёты</button>
+      <button type="button" data-tab="staff" data-roles="owner">Сотрудники</button>
+    </nav>
+
+    <main class="page">
+      <p class="error" id="appError" role="alert"></p>
+
+      <div data-view="today">
+        <div class="stats" id="stats"></div>
+        <h2>Нужно подтвердить</h2>
+        <p class="muted">Гостям с email письмо с кнопкой «Подтвердить» уходит автоматически. Если гость не подтверждает или email нет — позвоните и нажмите «✓ Гость подтвердил». Неподтверждённая бронь отменяется автоматически за 24 часа до заезда (при оплате картой — со штрафом).</p>
+        <div id="toConfirm"></div>
+        <h2>Трансферы и туры сегодня</h2><div id="svcToday"></div>
+        <h2>Заезды сегодня</h2><div id="arrivals"></div>
+        <h2>Выезды сегодня</h2><div id="departures"></div>
+        <h2>Не оплачено полностью</h2><div id="unpaid"></div>
+      </div>
+
+      <div data-view="list" hidden>
+        <div class="filters">
+          <input id="search" placeholder="Поиск: имя, телефон, №">
+          <select id="statusFilter"><option value="">Все статусы</option></select>
+          <label class="inline"><input type="checkbox" id="showPast"> прошедшие</label>
+        </div>
+        <div id="orderList"></div>
+      </div>
+
+      <div data-view="grid" hidden>
+        <div class="chess-bar">
+          <button type="button" class="nav-btn" id="gridPrev" aria-label="Назад">‹</button>
+          <button type="button" class="nav-btn" id="gridToday">Сегодня</button>
+          <button type="button" class="nav-btn" id="gridNext" aria-label="Вперёд">›</button>
+          <input type="date" id="gridStart" aria-label="С даты">
+          <select id="gridDays" aria-label="Период">
+            <option value="14">14 дней</option>
+            <option value="30">30 дней</option>
+          </select>
+        </div>
+        <div class="chess-wrap" id="chessWrap"><div class="chess" id="chess"></div></div>
+        <div class="legend" id="legend"></div>
+        <p class="muted">Нажмите на бронь, чтобы открыть её. Нажмите на пустую клетку — создать бронь на эту дату. Пунктирная рамка — гость ещё не подтвердил. Койки распределяются автоматически.</p>
+      </div>
+
+      <div data-view="services" hidden>
+        <div class="filters">
+          <select id="svcFilter">
+            <option value="">Все активные</option>
+            <option value="new">Новые</option>
+            <option value="confirmed">Подтверждённые</option>
+            <option value="done">Выполненные</option>
+            <option value="cancelled">Отменённые</option>
+          </select>
+          <label class="inline"><input type="checkbox" id="svcPast"> прошедшие</label>
+        </div>
+        <div id="svcList"></div>
+      </div>
+
+      <div data-view="reports" hidden>
+        <div class="period">
+          <button type="button" class="nav-btn" data-period="month">Этот месяц</button>
+          <button type="button" class="nav-btn" data-period="prev">Прошлый месяц</button>
+          <button type="button" class="nav-btn" data-period="7">7 дней</button>
+          <button type="button" class="nav-btn" data-period="30">30 дней</button>
+        </div>
+        <div class="filters">
+          <label class="inline">с <input type="date" id="repFrom"></label>
+          <label class="inline">по <input type="date" id="repTo"></label>
+          <button type="button" class="nav-btn" id="repGo">Показать</button>
+        </div>
+        <p class="muted" id="repNote"></p>
+        <div class="stats" id="repStats"></div>
+        <h2>Загрузка по дням</h2>
+        <div class="occ-chart" id="repChart"></div>
+        <h2>По номерам</h2>
+        <div class="tbl-wrap"><table class="tbl" id="repRooms"></table></div>
+        <h2>Откуда брони</h2>
+        <div id="repSources" class="chips"></div>
+        <h2>Брони за период</h2>
+        <button type="button" class="nav-btn" id="repCsv">⬇ Скачать для Excel (CSV)</button>
+        <div class="tbl-wrap"><table class="tbl" id="repRows"></table></div>
+      </div>
+
+      <div data-view="staff" hidden>
+        <div id="staffList"></div>
+        <h2>Добавить сотрудника</h2>
+        <form id="staffForm" autocomplete="off">
+          <div class="row">
+            <label><span>Имя</span><input name="name" maxlength="60" required></label>
+            <label><span>Логин (латиницей)</span><input name="login" maxlength="40" required></label>
+          </div>
+          <label><span>Роль</span>
+            <select name="role">
+              <option value="admin">Администратор — брони, шахматка, услуги</option>
+              <option value="owner">Владелец — всё + отчёты и сотрудники</option>
+            </select>
+          </label>
+          <label><span>Временный пароль (минимум 10 символов, буквы и цифры)</span><input name="password" type="text" autocomplete="new-password" required></label>
+          <p class="error" id="staffError" role="alert"></p>
+          <button class="btn" type="submit">Добавить</button>
+        </form>
+      </div>
+
+      <div data-view="new" hidden>
+        <form id="newForm">
+          <label><span>Источник</span><select name="source" id="sourceSelect" required></select></label>
+          <label><span>Способ оплаты</span>
+            <select name="paymentMethod" required>
+              <option value="cash">💵 наличные</option>
+              <option value="card">💳 карта</option>
+            </select>
+          </label>
+          <label><span>Номер</span><select name="roomId" id="newRoom" required></select></label>
+          <div class="row">
+            <label><span>Заезд</span><input type="date" name="checkIn" required></label>
+            <label><span>Выезд</span><input type="date" name="checkOut" required></label>
+          </div>
+          <label><span>Гостей</span><input type="number" name="guests" min="1" value="1" required></label>
+          <label><span>Имя гостя</span><input name="name" maxlength="80" required></label>
+          <label><span>Имена остальных гостей (по одному в строке, необязательно)</span><textarea name="otherGuests" rows="2"></textarea></label>
+          <label><span>Телефон</span><input name="phone" maxlength="25"></label>
+          <label><span>Email</span><input name="email" type="email" maxlength="120"></label>
+          <div class="row">
+            <label><span>Сумма, ֏</span><input type="number" name="total" min="0" value="0" required></label>
+            <label><span>Оплачено, ֏</span><input type="number" name="paidAmount" min="0" value="0"></label>
+          </div>
+          <label><span>Заметка</span><textarea name="note" maxlength="500" rows="2"></textarea></label>
+          <label class="inline"><input type="checkbox" name="guestConfirmed" checked> гость уже подтвердил бронь</label>
+          <label class="inline"><input type="checkbox" name="force"> всё равно добавить, даже если мест нет</label>
+          <p class="error" id="newError" role="alert"></p>
+          <button class="btn" type="submit">Добавить бронь</button>
+        </form>
+      </div>
+    </main>
+  </section>
+
+  <!-- Booking popup for the шахматка -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true">
+      <button type="button" class="modal-close" id="modalClose" aria-label="Закрыть">×</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+</body>
+</html>

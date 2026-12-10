@@ -1,0 +1,229 @@
+{
+  "currency": "AMD",
+  "services": [
+    {
+      "id": "airport",
+      "type": "transfer",
+      "price": 7000,
+      "per": "car",
+      "maxPersons": 4,
+      "name": {
+        "en": "Airport transfer",
+        "ru": "Трансфер из/в аэропорт",
+        "hy": "Տրանսֆեր օդանավակայանից/դեպի օդանավակայան"
+      },
+      "desc": {
+        "en": "Zvartnots Airport ↔ hostel, ~13 km, about 25 minutes. The driver meets you with a name sign.",
+        "ru": "Аэропорт Звартноц ↔ хостел, ~13 км, около 25 минут. Водитель встретит с табличкой.",
+        "hy": "Զվարթնոց օդանավակայան ↔ հոսթել, ~13 կմ, մոտ 25 րոպե։ Վարորդը կդիմավորի ձեզ անվանական ցուցանակով։"
+      }
+    },
+    {
+      "id": "dilijan-parz",
+      "type": "tour",
+      "price": 12000,
+      "per": "person",
+      "soon": true,
+      "name": {
+        "en": "Dilijan & Lake Parz",
+        "ru": "Дилижан — озеро Парз",
+        "hy": "Դիլիջան — Պարզ լիճ"
+      },
+      "desc": {
+        "en": "The green resort town nicknamed “Armenian Switzerland” and the forest lake Parz in Dilijan National Park.",
+        "ru": "Зелёный курортный город, который называют «армянской Швейцарией», и лесное озеро Парз в Дилижанском национальном парке.",
+        "hy": "«Հայկական Շվեյցարիա» կոչվող կանաչ առողջարանային քաղաքը և Պարզ լիճը Դիլիջանի ազգային պարկում։"
+      },
+      "photos": [
+        {
+          "src": "img/tour-dilijan-1.webp",
+          "alt": {
+            "en": "Dilijan",
+            "ru": "Дилижан",
+            "hy": "Դիլիջան"
+          }
+        },
+        {
+          "src": "img/tour-dilijan-2.webp",
+          "alt": {
+            "en": "Lake Parz",
+            "ru": "Озеро Парз",
+            "hy": "Պարզ լիճ"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sevan-sevanavank",
+      "type": "tour",
+      "price": 10000,
+      "per": "person",
+      "soon": true,
+      "name": {
+        "en": "Lake Sevan & Sevanavank",
+        "ru": "Севан — монастырь Севанаванк",
+        "hy": "Սևան — Սևանավանք"
+      },
+      "desc": {
+        "en": "The great high-mountain lake of Armenia and the medieval Sevanavank monastery on the peninsula above the water.",
+        "ru": "Большое высокогорное озеро Армении и средневековый монастырь Севанаванк на полуострове над водой.",
+        "hy": "Հայաստանի մեծ բարձրլեռնային լիճը և միջնադարյան Սևանավանքը ջրի վերևում՝ թերակղզու վրա։"
+      },
+      "photos": [
+        {
+          "src": "img/tour-sevan-1.webp",
+          "alt": {
+            "en": "Sevanavank at sunset",
+            "ru": "Севанаванк на закате",
+            "hy": "Սևանավանքը մայրամուտին"
+          }
+        },
+        {
+          "src": "img/tour-sevan-2.webp",
+          "alt": {
+            "en": "Sevanavank in spring",
+            "ru": "Севанаванк весной",
+            "hy": "Սևանավանքը գարնանը"
+          }
+        },
+        {
+          "src": "img/tour-sevan-3.webp",
+          "alt": {
+            "en": "Lake Sevan in winter",
+            "ru": "Озеро Севан зимой",
+            "hy": "Սևանա լիճը ձմռանը"
+          }
+        }
+      ]
+    },
+    {
+      "id": "garni-geghard-azat",
+      "type": "tour",
+      "price": 12000,
+      "per": "person",
+      "soon": true,
+      "name": {
+        "en": "Garni, Geghard & Azat Reservoir",
+        "ru": "Гарни — Гегард — Азатское водохранилище",
+        "hy": "Գառնի — Գեղարդ — Ազատի ջրամբար"
+      },
+      "desc": {
+        "en": "The ancient pagan temple of Garni, the cave monastery of Geghard (UNESCO) and the turquoise Azat Reservoir among the mountains.",
+        "ru": "Античный языческий храм Гарни, пещерный монастырь Гегард (ЮНЕСКО) и бирюзовое Азатское водохранилище среди гор.",
+        "hy": "Գառնիի հնագույն հեթանոսական տաճարը, Գեղարդի քարանձավային վանքը (ՅՈՒՆԵՍԿՕ) և Ազատի փիրուզագույն ջրամբարը լեռների մեջ։"
+      },
+      "photos": [
+        {
+          "src": "img/tour-garni-1.webp",
+          "alt": {
+            "en": "Garni temple",
+            "ru": "Храм Гарни",
+            "hy": "Գառնիի տաճար"
+          }
+        },
+        {
+          "src": "img/tour-garni-2.webp",
+          "alt": {
+            "en": "Garni temple at sunset",
+            "ru": "Храм Гарни на закате",
+            "hy": "Գառնիի տաճարը մայրամուտին"
+          }
+        },
+        {
+          "src": "img/tour-garni-3.webp",
+          "alt": {
+            "en": "Geghard monastery",
+            "ru": "Монастырь Гегард",
+            "hy": "Գեղարդավանք"
+          }
+        },
+        {
+          "src": "img/tour-garni-4.webp",
+          "alt": {
+            "en": "Geghard monastery",
+            "ru": "Монастырь Гегард",
+            "hy": "Գեղարդավանք"
+          }
+        },
+        {
+          "src": "img/tour-garni-5.webp",
+          "alt": {
+            "en": "Azat Reservoir",
+            "ru": "Азатское водохранилище",
+            "hy": "Ազատի ջրամբար"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tsaghkadzor",
+      "type": "tour",
+      "price": 20000,
+      "per": "person",
+      "soon": true,
+      "name": {
+        "en": "Tsaghkadzor",
+        "ru": "Цахкадзор",
+        "hy": "Ծաղկաձոր"
+      },
+      "desc": {
+        "en": "A mountain resort with a ropeway over the forest and the medieval Kecharis monastery.",
+        "ru": "Горный курорт с канатной дорогой над лесом и средневековый монастырь Кечарис.",
+        "hy": "Լեռնային առողջարան՝ անտառի վրայով ճոպանուղով, և միջնադարյան Կեչառիս վանքը։"
+      },
+      "photos": [
+        {
+          "src": "img/tour-tsaghkadzor-1.webp",
+          "alt": {
+            "en": "Kecharis monastery",
+            "ru": "Монастырь Кечарис",
+            "hy": "Կեչառիս վանք"
+          }
+        },
+        {
+          "src": "img/tour-tsaghkadzor-2.webp",
+          "alt": {
+            "en": "Tsaghkadzor ropeway",
+            "ru": "Канатная дорога Цахкадзора",
+            "hy": "Ծաղկաձորի ճոպանուղի"
+          }
+        }
+      ]
+    },
+    {
+      "id": "myler-aparan",
+      "type": "tour",
+      "price": 25000,
+      "per": "person",
+      "soon": true,
+      "name": {
+        "en": "Myler & Aparan",
+        "ru": "Майлер — Апаран",
+        "hy": "Մայլեր — Ապարան"
+      },
+      "desc": {
+        "en": "The Myler Mountain resort with its ropeway and snowy slopes, and the Bash-Aparan memorial in the town of Aparan.",
+        "ru": "Горный курорт Майлер с канатной дорогой и снежными склонами и мемориал Баш-Апаран в городе Апаран.",
+        "hy": "Մայլեր լեռնային առողջարանը՝ ճոպանուղով և ձյունապատ լանջերով, և Բաշ-Ապարանի հուշահամալիրը Ապարան քաղաքում։"
+      },
+      "photos": [
+        {
+          "src": "img/tour-myler-1.webp",
+          "alt": {
+            "en": "Bash-Aparan memorial",
+            "ru": "Мемориал Баш-Апаран",
+            "hy": "Բաշ-Ապարանի հուշահամալիր"
+          }
+        },
+        {
+          "src": "img/tour-myler-2.webp",
+          "alt": {
+            "en": "Myler Mountain ropeway",
+            "ru": "Канатная дорога Майлер",
+            "hy": "Մայլերի ճոպանուղի"
+          }
+        }
+      ]
+    }
+  ]
+}

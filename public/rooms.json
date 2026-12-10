@@ -1,0 +1,166 @@
+{
+  "currency": "AMD",
+  "maxNights": 30,
+  "checkInTime": "14:00",
+  "timezoneOffsetHours": 4,
+  "confirmHoursBefore": 24,
+  "cardPenaltyNights": 1,
+  "_rulesNote": "Unconfirmed bookings are cancelled automatically confirmHoursBefore hours before check-in. Card bookings keep a fee of cardPenaltyNights nights.",
+  "rooms": [
+    {
+      "id": "mixed4",
+      "pricePerNight": 8000,
+      "maxGuests": 4,
+      "capacity": 4,
+      "adminName": "№1 · смеш. 4",
+      "name": {
+        "en": "Bed in 4-bed mixed dorm",
+        "ru": "Место в 4-местном смешанном номере",
+        "hy": "Մահճակալ 4-տեղանոց խառը սենյակում"
+      },
+      "desc": {
+        "en": "Bunk bed in a quiet mixed room for 4. Each bed has a privacy curtain, its own socket and reading light.",
+        "ru": "Место на двухъярусной кровати в спокойном смешанном номере на 4 человека. У каждой кровати шторка, своя розетка и лампа.",
+        "hy": "Մահճակալ երկհարկանի մահճակալի վրա 4 հոգու համար նախատեսված հանգիստ խառը սենյակում։ Յուրաքանչյուր մահճակալ ունի վարագույր, վարդակ և լամպ։"
+      },
+      "rooms": 1,
+      "bedsPerRoom": 4,
+      "photo": "img/bed-curtain.webp"
+    },
+    {
+      "id": "male",
+      "pricePerNight": 8000,
+      "maxGuests": 8,
+      "capacity": 8,
+      "adminName": "№2 · муж. 8",
+      "name": {
+        "en": "Bed in 8-bed male dorm",
+        "ru": "Место в 8-местном мужском номере",
+        "hy": "Մահճակալ 8-տեղանոց տղամարդկանց սենյակում"
+      },
+      "desc": {
+        "en": "Bunk bed in a spacious room for 8 men. Each bed has a privacy curtain, its own socket and reading light.",
+        "ru": "Место на двухъярусной кровати в просторном номере на 8 мужчин. У каждой кровати шторка, своя розетка и лампа.",
+        "hy": "Մահճակալ երկհարկանի մահճակալի վրա 8 տղամարդու համար նախատեսված ընդարձակ սենյակում։ Յուրաքանչյուր մահճակալ ունի վարագույր, վարդակ և լամպ։"
+      },
+      "rooms": 1,
+      "bedsPerRoom": 8,
+      "photo": "img/dorm-corridor.webp"
+    },
+    {
+      "id": "female",
+      "pricePerNight": 8000,
+      "maxGuests": 4,
+      "capacity": 4,
+      "adminName": "№3 · жен. 4",
+      "name": {
+        "en": "Bed in 4-bed female dorm",
+        "ru": "Место в 4-местном женском номере",
+        "hy": "Մահճակալ 4-տեղանոց կանանց սենյակում"
+      },
+      "desc": {
+        "en": "Bunk bed in a cosy room for 4 women. Each bed has a privacy curtain, its own socket and reading light.",
+        "ru": "Место на двухъярусной кровати в уютном номере на 4 женщин. У каждой кровати шторка, своя розетка и лампа.",
+        "hy": "Մահճակալ երկհարկանի մահճակալի վրա 4 կնոջ համար նախատեսված հարմարավետ սենյակում։ Յուրաքանչյուր մահճակալ ունի վարագույր, վարդակ և լամպ։"
+      },
+      "rooms": 1,
+      "bedsPerRoom": 4,
+      "photo": "img/bed-light.webp"
+    },
+    {
+      "id": "mixed8",
+      "pricePerNight": 7000,
+      "maxGuests": 8,
+      "capacity": 8,
+      "adminName": "№4 · смеш. 8",
+      "name": {
+        "en": "Bed in 8-bed mixed dorm",
+        "ru": "Место в 8-местном смешанном номере",
+        "hy": "Մահճակալ 8-տեղանոց խառը սենյակում"
+      },
+      "desc": {
+        "en": "Bunk bed in a spacious mixed room for 8 — the best price. Each bed has a privacy curtain, its own socket and reading light.",
+        "ru": "Место на двухъярусной кровати в просторном смешанном номере на 8 человек — самая выгодная цена. У каждой кровати шторка, своя розетка и лампа.",
+        "hy": "Մահճակալ երկհարկանի մահճակալի վրա 8 հոգու համար նախատեսված ընդարձակ խառը սենյակում՝ լավագույն գինը։ Յուրաքանչյուր մահճակալ ունի վարագույր, վարդակ և լամպ։"
+      },
+      "rooms": 1,
+      "bedsPerRoom": 8,
+      "photo": "img/dorm-mixed.webp"
+    }
+  ],
+  "_capacityNote": "capacity = how many beds (dorms) or rooms (perRoom) of this type the hostel has",
+  "gallery": [
+    {
+      "src": "img/entrance.webp",
+      "alt": {
+        "en": "Entrance",
+        "ru": "Вход",
+        "hy": "Մուտք"
+      }
+    },
+    {
+      "src": "img/reception.webp",
+      "alt": {
+        "en": "Reception",
+        "ru": "Ресепшен",
+        "hy": "Ընդունարան"
+      }
+    },
+    {
+      "src": "img/dorm-mixed.webp",
+      "alt": {
+        "en": "Mixed dorm",
+        "ru": "Смешанный номер",
+        "hy": "Խառը սենյակ"
+      }
+    },
+    {
+      "src": "img/bed-curtain.webp",
+      "alt": {
+        "en": "Bed with curtain",
+        "ru": "Кровать со шторкой",
+        "hy": "Մահճակալ վարագույրով"
+      }
+    },
+    {
+      "src": "img/bed-light.webp",
+      "alt": {
+        "en": "Bed with reading light",
+        "ru": "Кровать с подсветкой",
+        "hy": "Մահճակալ լուսավորությամբ"
+      }
+    },
+    {
+      "src": "img/dorm-corridor.webp",
+      "alt": {
+        "en": "Dorm and lockers",
+        "ru": "Номер и шкафчики",
+        "hy": "Սենյակ և պահարաններ"
+      }
+    },
+    {
+      "src": "img/kitchen.webp",
+      "alt": {
+        "en": "Kitchen",
+        "ru": "Кухня",
+        "hy": "Խոհանոց"
+      }
+    },
+    {
+      "src": "img/dining.webp",
+      "alt": {
+        "en": "Dining area",
+        "ru": "Обеденная зона",
+        "hy": "Ճաշասենյակ"
+      }
+    },
+    {
+      "src": "img/lounge.webp",
+      "alt": {
+        "en": "Lounge",
+        "ru": "Лаунж",
+        "hy": "Հանգստի գոտի"
+      }
+    }
+  ]
+}

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Elite Hostel Yerevan</title>
+  <meta name="description" content="Elite Hostel Yerevan — hostel in the centre of Yerevan. Book directly and pay online.">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/design3d.css">
+  <script src="/app.js" defer></script>
+  <script src="/vendor/three.min.js" defer></script>
+  <script src="/scene.js" defer></script>
+</head>
+<body class="d3">
+  <div id="glow" aria-hidden="true"></div>
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <header class="top">
+    <a class="logo" href="#top">Elite Hostel <span>Yerevan</span></a>
+    <nav class="lang" aria-label="Language">
+      <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="ru">RU</button>
+      <button type="button" data-lang="hy">ՀՅ</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="d3s hero" id="top" data-k="0,.75,-.5,.12,.72">
+      <div class="word foil" aria-hidden="true">Yerevan</div>
+      <div class="copy">
+        <h1 data-i18n="heroTitle">Your home in the heart of Yerevan</h1>
+        <p data-i18n="heroText">A modern, quiet hostel on Komitas Avenue.</p>
+        <div class="hint" data-i18n="scrollHint">Scroll down ↓</div>
+      </div>
+    </section>
+
+    <section class="d3s" id="score" data-k="1.6,0,.9,.1,1">
+      <div class="copy">
+        <div class="big foil" data-count="9.7">9.7<small data-i18n="outOf">out of 10</small></div>
+        <h2 data-i18n="scoreTitle">Guests come back.</h2>
+        <p data-i18n="scoreText">Our Booking.com guest rating.</p>
+      </div>
+    </section>
+
+    <section class="d3s tall" id="rooms" data-k="1.7,.1,2.6,.2,.95" data-mh>
+      <div class="copy">
+        <h2 data-i18n="roomsTitle">Rooms and prices</h2>
+        <p class="lead" data-i18n="roomsHint">Tap a room — the tag on the key shows it.</p>
+        <div class="rooms" id="roomList"></div>
+      </div>
+    </section>
+
+    <section class="d3s right tall" id="book" data-k="-2.5,.15,-.25,.1,.9" data-mh>
+      <div class="copy wide">
+        <h2 data-i18n="bookTitle">Book and pay online</h2>
+        <form id="bookForm" novalidate>
+          <label><span data-i18n="room">Room</span>
+            <select name="roomId" id="roomSelect" required></select>
+          </label>
+          <div class="row dates">
+            <button type="button" class="date-box" id="inBox">
+              <span data-i18n="checkin">Check-in</span>
+              <strong id="inText">—</strong>
+            </button>
+            <button type="button" class="date-box" id="outBox">
+              <span data-i18n="checkout">Check-out</span>
+              <strong id="outText">—</strong>
+            </button>
+            <input type="hidden" name="checkIn">
+            <input type="hidden" name="checkOut">
+          </div>
+          <div class="avail" id="avail">
+            <div class="avail-title" data-i18n="availTitle">Free places</div>
+            <div class="cal-head">
+              <button type="button" class="cal-nav" id="calPrev" aria-label="Previous month">‹</button>
+              <strong id="calMonth"></strong>
+              <button type="button" class="cal-nav" id="calNext" aria-label="Next month">›</button>
+            </div>
+            <div class="cal-dow" id="calDow"></div>
+            <div class="cal" id="cal"></div>
+            <p class="cal-status" id="calStatus" aria-live="polite"></p>
+            <div class="cal-legend">
+              <span><i class="dot free"></i><span data-i18n="lgFree">free</span></span>
+              <span><i class="dot few"></i><span data-i18n="lgFew">few left</span></span>
+              <span><i class="dot full"></i><span data-i18n="lgFull">fully booked</span></span>
+            </div>
+            <p class="note" data-i18n="availHint">Tap your check-in day, then your check-out day. The number shows free places.</p>
+          </div>
+          <label><span data-i18n="guests">Guests</span>
+            <input type="number" name="guests" min="1" max="6" value="1" required>
+          </label>
+          <label><span data-i18n="name">Full name</span>
+            <input type="text" name="name" maxlength="80" autocomplete="name" required>
+          </label>
+          <label id="otherGuestsBox" hidden><span data-i18n="otherGuests">Names of the other guests (one per line, optional)</span>
+            <textarea name="otherGuests" rows="3" maxlength="600"></textarea>
+          </label>
+          <label><span data-i18n="email">Email</span>
+            <input type="email" name="email" maxlength="120" autocomplete="email" required>
+          </label>
+          <label><span data-i18n="phone">Phone / WhatsApp</span>
+            <input type="tel" name="phone" maxlength="25" autocomplete="tel" required>
+          </label>
+          <!-- Honeypot against spam bots: humans never see this field -->
+          <label class="hp" aria-hidden="true">Website
+            <input type="text" name="website" tabindex="-1" autocomplete="off">
+          </label>
+          <label class="check transfer-check">
+            <input type="checkbox" name="transfer">
+            <span><span data-i18n="needTransfer">I need a transfer from the airport</span> <small id="transferPrice"></small></span>
+          </label>
+          <label id="flightBox" hidden><span data-i18n="flightNo">Flight number and arrival time (optional)</span>
+            <input type="text" name="flight" maxlength="20" placeholder="SU1860 14:30">
+          </label>
+          <fieldset class="pay-method">
+            <legend data-i18n="payMethod">Payment method</legend>
+            <label class="option">
+              <input type="radio" name="paymentMethod" value="card" checked>
+              <span><strong data-i18n="payCard">Card online</strong><br><small data-i18n="payCardHint">Visa, Mastercard, ArCa — on the bank's secure page</small></span>
+            </label>
+            <label class="option">
+              <input type="radio" name="paymentMethod" value="cash">
+              <span><strong data-i18n="payCash">Cash on arrival</strong><br><small data-i18n="payCashHint">Pay at the reception when you check in</small></span>
+            </label>
+          </fieldset>
+          <p class="rule" data-i18n="confirmRule">Important: we will email you a link to confirm your booking — just press the button in the email. If the booking is not confirmed at least 24 hours before check-in, it is cancelled automatically. For card payments a cancellation fee equal to the first night is charged.</p>
+          <label class="check">
+            <input type="checkbox" name="agree" required>
+            <span><span data-i18n="agree">I agree with the</span> <a href="/policies.html" target="_blank" rel="noopener" data-i18n="policiesLink">booking, payment and refund terms</a></span>
+          </label>
+          <p class="total"><span data-i18n="total">Total</span>: <strong id="total">—</strong></p>
+          <p class="error" id="formError" role="alert"></p>
+          <button class="btn" type="submit" id="payBtn" data-i18n="pay">Go to payment</button>
+          <p class="note" id="payNote" data-i18n="secureNote">You will pay on the bank's secure page. We never see or store your card details.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="d3s right tall" id="services" data-k="-1.9,0,-.3,.1,.85" data-mh>
+      <div class="copy wide">
+        <h2 data-i18n="svcTitle">Transfers & tours</h2>
+        <p class="svc-lead" data-i18n="svcLead">We will arrange a taxi from the airport or a day trip around Armenia. Leave a request — pay on the spot.</p>
+        <div class="svc-list" id="svcList"></div>
+      </div>
+    </section>
+
+    <section class="d3s gal tall" id="gallery" data-k="0,2.2,1.4,.3,0" data-mh>
+      <div class="copy xwide">
+        <h2 data-i18n="galleryTitle">Photos</h2>
+        <div class="gallery" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <section class="d3s tall" id="about" data-k="1.6,0,.7,.15,1" data-mh>
+      <div class="copy">
+        <h2 data-i18n="aboutTitle">About us</h2>
+        <p data-i18n="aboutText">Placeholder: a few sentences about the hostel, the atmosphere and the team.</p>
+        <ul class="features">
+          <li data-i18n="f1">Free Wi-Fi</li>
+          <li data-i18n="f2">Shared kitchen</li>
+          <li data-i18n="f3">Air conditioning</li>
+          <li data-i18n="f4">Lockers</li>
+          <li data-i18n="f5">Curtain, socket and light at every bed</li>
+          <li data-i18n="f6">Bed linen included</li>
+          <li data-i18n="f7">Washing machine</li>
+          <li data-i18n="f8">Luggage storage</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="d3s right tall compact" id="rules" data-k="-1.5,0,.4,.15,1" data-mh>
+      <div class="copy">
+        <h2 data-i18n="rulesTitle">Good to know</h2>
+        <ul class="features rules-list">
+          <li data-i18n="r1">Check-in from 14:00</li>
+          <li data-i18n="r2">Check-out until 12:00</li>
+          <li data-i18n="r3">Non-smoking</li>
+          <li data-i18n="r4">No pets</li>
+          <li data-i18n="r5">Children from 7 years</li>
+          <li data-i18n="r6">Curfew from 21:00 to 09:00</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="d3s right tall" id="contacts" data-k="-1.5,0,.4,.15,1" data-mh>
+      <div class="copy">
+        <h2 data-i18n="contactsTitle">Contacts</h2>
+        <p><span data-i18n="address">Address</span>: <span data-i18n="addressValue">54 Komitas Avenue, Yerevan 0051, Armenia</span></p>
+        <p><span data-i18n="phoneLabel">Phone</span>: <a href="tel:+37433371111">+374 33 371 111</a></p>
+        <p>Email: <a href="mailto:yerevanelitehostel@gmail.com">yerevanelitehostel@gmail.com</a></p>
+        <p class="near" data-i18n="near">Cascade — 3.9 km · Republic Square — 5 km · Zvartnots Airport — 13 km</p>
+        <a class="btn small" href="https://www.google.com/maps/search/?api=1&amp;query=40.206454,44.515712" target="_blank" rel="noopener" data-i18n="mapBtn">Open on the map</a>
+      </div>
+    </section>
+  </main>
+
+  <div class="svc-modal" id="svcModal" hidden>
+    <form class="svc-form" id="svcForm" novalidate>
+      <button type="button" class="lb-close" id="svcClose" aria-label="Close">×</button>
+      <h3 id="svcName"></h3>
+      <p class="note" id="svcPrice"></p>
+      <label id="dirBox"><span data-i18n="direction">Direction</span>
+        <select name="direction">
+          <option value="from_airport" data-i18n="fromAirport">Airport → hostel</option>
+          <option value="to_airport" data-i18n="toAirport">Hostel → airport</option>
+        </select>
+      </label>
+      <div class="row">
+        <label><span data-i18n="svcDate">Date</span><input type="date" name="date" required></label>
+        <label><span data-i18n="svcTime">Time</span><input type="time" name="time"></label>
+      </div>
+      <label id="svcFlightBox"><span data-i18n="flightShort">Flight number (optional)</span><input type="text" name="flight" maxlength="20"></label>
+      <label><span data-i18n="persons">People</span><input type="number" name="persons" min="1" max="20" value="1" required></label>
+      <label><span data-i18n="name">Full name</span><input type="text" name="name" maxlength="80" autocomplete="name" required></label>
+      <label><span data-i18n="phone">Phone / WhatsApp</span><input type="tel" name="phone" maxlength="25" autocomplete="tel" required></label>
+      <label><span data-i18n="emailOpt">Email (optional)</span><input type="email" name="email" maxlength="120" autocomplete="email"></label>
+      <label><span data-i18n="comment">Comment (optional)</span><textarea name="comment" rows="2" maxlength="300"></textarea></label>
+      <label class="hp" aria-hidden="true">Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+      <p class="total"><span data-i18n="total">Total</span>: <strong id="svcTotal">—</strong> <small data-i18n="payOnSpot">· pay on the spot</small></p>
+      <p class="error" id="svcError" role="alert"></p>
+      <button class="btn" type="submit" id="svcSubmit" data-i18n="sendRequest">Send request</button>
+    </form>
+  </div>
+
+  <div class="lightbox" id="lightbox" hidden>
+    <button type="button" class="lb-close" id="lbClose" aria-label="Close">×</button>
+    <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="Previous">‹</button>
+    <img id="lbImg" alt="">
+    <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Next">›</button>
+    <div class="lb-cap" id="lbCap"></div>
+  </div>
+
+  <button class="btn" id="sticky" type="button" data-go-book data-i18n="heroBtn">Book now</button>
+
+  <footer class="foot">
+    <p>© Elite Hostel Yerevan · <a href="/policies.html" data-i18n="policiesShort">Terms, payment and refunds</a></p>
+  </footer>
+</body>
+</html>
