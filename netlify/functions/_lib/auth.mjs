@@ -229,7 +229,8 @@ export async function login(req, context) {
   const u = await getUser(loginName);
   // Run scrypt even for unknown users so response time doesn't reveal which logins exist.
   const passOk = verifyPassword(body.password, u ? u.hash : DUMMY_HASH);
-  const codeOk = u && (!u.totp || verifyTotp(u.totp, body.code));
+  // The 6-digit code is always required: an account without a 2FA key cannot log in.
+  const codeOk = !!(u && u.totp && verifyTotp(u.totp, body.code));
   if (!u || !passOk || !codeOk) {
     await lim.fail();
     return json(401, { error: "invalid_credentials" });
